@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.app/
+*.zip
+dist/
+dist-backup-*/

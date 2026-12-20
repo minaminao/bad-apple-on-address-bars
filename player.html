@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'unsafe-inline'; connect-src 'self'; frame-src https://www.youtube.com">
+<title>Bad Apple!! on Address Bars</title>
+<style>
+  :root { --red:#ff3b42; color-scheme:dark; font:14px system-ui; background:#0b0b0b; color:#f4f4f2 }
+  body { margin:0; min-height:100vh; display:grid; place-items:center }
+  [hidden] { display:none !important }
+  main { width:min(1120px,calc(100vw - 32px)); display:flex; align-items:center; justify-content:center; gap:clamp(16px,3vw,40px) }
+  #original { flex:none; width:268px; height:200px; background:#111 }
+  iframe { display:block; width:100%; height:100%; border:0 }
+  section { container-type:inline-size; flex:1; max-width:812px }
+  #buttons, .timeline, button { display:flex; align-items:center }
+  #buttons { gap:clamp(10px,3cqw,24px) }
+  button { gap:9px; padding:0 5px; height:40px; border:0; background:none; color:#aaa;
+    font:600 12px system-ui; letter-spacing:.08em; cursor:pointer; white-space:nowrap }
+  #toggle, #silent { color:inherit }
+  #toggle { width:94px; flex:none }
+  #toggle::before, #silent::before { content:""; width:4px; height:12px; border-inline:3px solid }
+  #toggle.paused::before, #silent::before { width:0; height:0; border:7px solid transparent; border-left:11px solid; border-right:0 }
+  #silent:not([hidden]) ~ :is(#toggle,.timeline) { display:none }
+  #exit { margin-left:auto }
+  :is(#toggle,#silent,#exit):enabled:hover { color:var(--red) }
+  :focus-visible { outline:2px solid currentColor; outline-offset:2px }
+  :disabled { opacity:.5; cursor:wait }
+  .timeline { flex:1; gap:14px; font:13px "SFMono-Regular",Menlo,Consolas,monospace }
+  #duration { color:#aaa }
+  #progress { --value:0%; appearance:none; min-width:0; width:0; flex:1; margin:0; height:40px;
+    background:linear-gradient(to right,var(--red) var(--value),#494949 var(--value)) center/100% 3px no-repeat }
+  #progress:enabled { cursor:pointer }
+  #progress::-webkit-slider-thumb { appearance:none; background:var(--red); width:9px; height:15px; border-radius:0 }
+  #syncStatus, #hint { text-align:center; color:#bbb; margin:8px 0 0 }
+  @media (max-height:72px) {
+    button, #progress { height:clamp(24px,100vh,40px) }
+    :focus-visible { outline-offset:-2px }
+    #syncStatus { font-size:12px; margin:0 }
+    section:has(#syncStatus:not([hidden])) { display:flex; justify-content:center; align-items:center; gap:16px }
+    section:has(#syncStatus:not([hidden])) #buttons { display:contents }
+    section:has(#syncStatus:not([hidden])) :is(#toggle,.timeline) { display:none }
+    section:has(#syncStatus:not([hidden])) #exit { order:1; margin:0 }
+  }
+  @container (max-width:520px) {
+    #buttons { flex-wrap:wrap; row-gap:0 }
+    .timeline { order:-1; flex-basis:100% }
+    #silent { width:100%; justify-content:center }
+  }
+  @media (max-width:640px) {
+    main { flex-direction:column; gap:8px }
+    section { width:100%; flex:auto }
+  }
+</style>
+<p id="hint" hidden>Run the 24-window launcher in Terminal to start playback.</p>
+<main hidden>
+  <div id="original" hidden><div id="youtube"></div></div>
+  <section aria-label="Playback controls" aria-keyshortcuts="H">
+    <div id="buttons">
+      <button id="silent" hidden>PLAY WITHOUT AUDIO</button>
+      <button id="toggle" class="paused" aria-keyshortcuts="Space" title="Space" disabled>PLAY</button>
+      <div class="timeline">
+        <span id="elapsed">0:00</span>
+        <input id="progress" type="range" aria-label="Seek" min="0" step="any" value="0" disabled>
+        <span id="duration">–:––</span>
+      </div>
+      <button id="exit" aria-keyshortcuts="Escape" title="Esc">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7">
+          <path d="M2.5 2.5l11 11m0-11-11 11"/>
+        </svg>CLOSE ALL
+      </button>
+    </div>
+    <p id="syncStatus" role="status">Loading…</p>
+  </section>
+</main>
+<script type="module" src="./player.mjs"></script>
+</html>
